@@ -35,6 +35,9 @@ fn main() -> Result<(), Box<dyn Error>> {
 
         if event::poll(Duration::from_millis(250))? {
             if let Event::Key(key) = event::read()? {
+                if app.screensaver {
+                    break;
+                }
                 match key.code {
                     KeyCode::Char('q') => break,
                     KeyCode::Char(' ') => app.on_key(KeyCode::Char(' ')),

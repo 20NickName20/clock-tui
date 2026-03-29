@@ -113,6 +113,10 @@ pub struct App {
     #[clap(short, long, value_parser)]
     pub size: Option<u16>,
 
+    /// Whether to quit on any keypress
+    #[clap(long)]
+    pub screensaver: bool,
+
     #[clap(skip)]
     clock: Option<Clock>,
     #[clap(skip)]
